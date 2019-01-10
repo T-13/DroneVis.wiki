@@ -1,6 +1,6 @@
 This page describes how to wire a Betaflight flight controller board and a USB-to-TTL Serial Converter (USART) to get MAVLink Telemetry data out of Betaflight to your PC and decode it.
 
-<a href="./resources/betaflight_4.0.0_STM32F411DISCOVERY-a6fabe1.hex" download>Click to Download</a>
+_Note: Save files linked in this page with right-click and save as if they show up as text, as GitHub Wikis remove download attribute._
 
 **Hardware:**
 - Board: `STM32F411` (`STM32F411VE` MCU)
