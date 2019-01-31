@@ -1,6 +1,7 @@
 This page describes how to wire a Betaflight flight controller board and a USB-to-TTL Serial Converter (USART) to get MAVLink Telemetry data out of Betaflight to your PC remotely, decode it and send it to DroneVis Server.
 
 _Note: Save files linked in this page with right-click and save as if they show up as text, as GitHub Wikis remove download attribute._
+_Note: All instructions are for specific hardware we originally created this project with, own research is required to use other hardware!_
 
 **Hardware:**
 - Board: `STM32F411` (`STM32F411VE` MCU)
