@@ -25,6 +25,7 @@ _Note: Save files linked in this page with right-click and save as if they show 
 - Go to "Ports" (tab) and for "UART6" select "MAVLink" in "Telemetry Output" (dropdown) and set it to "115200"
 - "Save and Reboot"
 
+
 ### Remote Connection
 
 - 2x ESP8266 required!
@@ -38,9 +39,16 @@ _Note: Save files linked in this page with right-click and save as if they show 
   - `F c [GPIO0] [RESET]` -> `[___] [___]`
   - `i k [RX___] [VCC__]` -> `[PC6] [3V_]`
 
+##### Test Connection
+
+- Download [test_wifi_receive.py]() (TODO Upload & URL)
+- Run `$ python test_wifi_receive.py`
+- Confirm data is received
+  - Data is sent in MAVLink protocol (garbled without a decoder)
+
 #### USB-to-TTL to ESP8266 Module Connection
 
-- Setup [ESP8266 Bridge UDP-UART](https://github.com/T-13/DroneTasks/tree/master/VGS_ESP8266_Bridge_UDP-UART) (instructions in same URL)
+- Setup [ESP8266 Bridge UDP-UART](https://github.com/T-13/DroneTasks/tree/master/VGS_ESP8266_Bridge_UDP-UART) (instructions in same URL and below under [ESP8266 Flashing](#ESP8266-Flashing))
 - Connect the following pins (module pin-side, rest of board facing left -> USB-to-TTL module)
   - `W b [GND__] [TX___]` -> `[GND] [RX_]`
   - `i a [GPIO2] [CH_PD]` -> `[___] [3V_]`
@@ -49,10 +57,14 @@ _Note: Save files linked in this page with right-click and save as if they show 
 - Connect 3V on reliable power supply! Some USB-to-TTL modules do not provide enough current through them!
 - Connect USB-to-TTL to a USB port on PC
 
-#### Test Connection
-- Verify telemetry is getting sent with a serial reader (picocom, minicom, screen, RealTerm, ...)
-  - Make sure serial reader baud rate is set to 115200!
-  - Data is sent in MAVLink protocol (garbled without a decoder)
+##### Test Connection
+
+- Download [mavlink_listener](./resources/mavlink_listener.py)
+- Run `$ python mavlink_listener.py --device=<port> --baudrate=115200`
+  - Replace `<port>` with connected TTY/COM port (eg. Linux: `/dev/ttyUSB0`, Windows: `COM0`)
+- Confirm data is received
+  - Data is sent in MAVLink protocol and will be shown decoded
+
 
 ### Receiver
 
@@ -63,6 +75,7 @@ _Note: Save files linked in this page with right-click and save as if they show 
 - Run `$ python givers/mavlink_giver.py -a <ip:port> -d <device>`
   - Replace `<ip:port>` with IP and port of running DroneVis server (eg.: `127.0.0.1:8080`)
   - Replace `<device>` with connected TTY/COM port (eg. Linux: `/dev/ttyUSB0`, Windows: `COM0`)
+
 
 ### Other
 
@@ -76,8 +89,3 @@ _Note: Save files linked in this page with right-click and save as if they show 
   - `i k [RX___] [VCC__]` -> `[PC6] [3V_]`
 - Run `$ esptool erase_flash`
 - Run `$ esptool write_flash 0x0 <flash_file.bin>`
-
-#### Local MAVLink Testing (Python 3)
-- Download [mavlink_listener](./resources/mavlink_listener.py)
-- Run `$ python mavlink_listener.py --device=<port> --baudrate=115200`
-  - Replace `<port>` with connected TTY/COM port (eg. Linux: `/dev/ttyUSB0`, Windows: `COM0`)
