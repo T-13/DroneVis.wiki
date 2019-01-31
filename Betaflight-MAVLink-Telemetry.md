@@ -42,8 +42,8 @@ _Note: All instructions are for specific hardware we originally created this pro
 
 ##### Test Connection
 
-- Download [test_wifi_receive.py]() (TODO Upload & URL)
-- Run `$ python test_wifi_receive.py`
+- Download [wifi_receive.py](./resources/wifi_receive.py)
+- Run `$ python wifi_receive.py`
 - Confirm data is received
   - Data is sent in MAVLink protocol (garbled without a decoder)
 
@@ -60,7 +60,8 @@ _Note: All instructions are for specific hardware we originally created this pro
 
 ##### Test Connection
 
-- Download [mavlink_listener](./resources/mavlink_listener.py)
+- Download [pymavlink](https://pypi.org/project/pymavlink/) (eg. via `pip`)
+- Download [mavlink_listener.py](./resources/mavlink_listener.py)
 - Run `$ python mavlink_listener.py --device=<port> --baudrate=115200`
   - Replace `<port>` with connected TTY/COM port (eg. Linux: `/dev/ttyUSB0`, Windows: `COM0`)
 - Confirm data is received
